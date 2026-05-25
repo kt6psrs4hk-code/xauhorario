@@ -1,0 +1,1463 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="pt-BR"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;Sessões XAUUSD — Live Dashboard&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>* { box-sizing: border-box; margin: 0; padding: 0; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg: #0a0a0c;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg-card: #14141a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg-card-active: #1a1f1a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--border: #2a2a35;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--border-active: #3d5a3d;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--text: #e8e8ec;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--text-dim: #8a8a95;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--text-faded: #555560;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--green: #4ade80;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--green-dim: #2d6a3e;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--amber: #fbbf24;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--red: #f87171;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--blue: #60a5fa;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--gold: #d4af37;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--purple: #a78bfa;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--bg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.mono { font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, monospace; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.container { max-width: 1400px; margin: 0 auto; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== HOLIDAY BANNER ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.holiday-banner {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(248, 113, 113, 0.08));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(251, 191, 36, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 18px 22px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: flex-start;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.holiday-icon { font-size: 32px; line-height: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.holiday-content { flex: 1; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.holiday-title {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--amber);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.holiday-detail {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.6;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.holiday-detail ul { margin-top: 8px; padding-left: 0; list-style: none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.holiday-detail li {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 4px 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-left: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.holiday-detail li::before {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content: "▸";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>left: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--amber);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.holiday-detail strong { color: var(--amber); }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== HEADER ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: 1fr auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.clock-main {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 56px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 200;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.clock-sub {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.clock-sub .tz-pill { display: inline-flex; align-items: center; gap: 6px; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.clock-sub .tz-pill .tz-label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-faded);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.clock-sub .tz-pill .tz-val { color: var(--text); font-weight: 500; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.market-status { text-align: right; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.market-status .label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1.5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.market-status .value {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 22px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.open { color: var(--green); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.closed { color: var(--red); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pending { color: var(--amber); }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== TIMELINE ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timeline-section {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--bg-card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timeline-title {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timeline-subtitle {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-faded);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: -8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timeline { position: relative; height: 140px; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timeline-row {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 26px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timeline-label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 90px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timeline-track {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(255,255,255,0.02);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timeline-bar {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity: 0.85;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timeline-bar.holiday-overlay {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: repeating-linear-gradient(45deg, rgba(248,113,113,0.4), rgba(248,113,113,0.4) 4px, transparent 4px, transparent 8px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index: 2;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bar-sydney { background: linear-gradient(90deg, #4ade80aa, #4ade8055); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bar-tokyo { background: linear-gradient(90deg, #f87171aa, #f8717155); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bar-london { background: linear-gradient(90deg, #60a5faaa, #60a5fa55); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bar-newyork { background: linear-gradient(90deg, #a78bfaaa, #a78bfa55); }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timeline-now {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--gold);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: 0 0 8px var(--gold);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timeline-now::before {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content: 'AGORA';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>top: -16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>left: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transform: translateX(-50%);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 9px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--gold);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>white-space: nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timeline-hours {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-left: 90px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 9px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-faded);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'SF Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.timeline-hours span { flex: 1; text-align: left; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== SESSIONS GRID ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sessions-grid {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: repeat(4, 1fr);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--bg-card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: all 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-card.active {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--bg-card-active);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-color: var(--border-active);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: 0 0 0 1px var(--green-dim), 0 4px 20px rgba(74, 222, 128, 0.08);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-card.holiday { border-color: rgba(248, 113, 113, 0.4); }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-card.holiday.active {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--bg-card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-header {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: flex-start;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-name {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-name .flag { margin-right: 6px; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-status-pill {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 9px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 3px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pill-open {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(74, 222, 128, 0.15);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--green);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--green-dim);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pill-closed {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(248, 113, 113, 0.08);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-faded);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pill-holiday {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(248, 113, 113, 0.15);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--red);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(248, 113, 113, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pill-halt {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(251, 191, 36, 0.15);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--amber);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(251, 191, 36, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-local-time {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-local-time .time-val { color: var(--text); font-weight: 500; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-countdown-label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-countdown {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 26px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-card.active .session-countdown { color: var(--green); }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-window {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-faded);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'SF Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.session-holiday-note {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--red);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-top: 1px dashed rgba(248, 113, 113, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.4;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== XAU EVENTS ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-section {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg, rgba(212, 175, 55, 0.04), rgba(212, 175, 55, 0.01));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(212, 175, 55, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-section-title {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--gold);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-section-sub {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-grid {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: repeat(4, 1fr);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-event {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(0,0,0,0.3);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: all 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-event.canceled {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity: 0.5;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-color: rgba(248, 113, 113, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-event.canceled .xau-event-countdown {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-decoration: line-through;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-faded);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-event-name {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--gold);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-event-name .label-text { flex: 1; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-event-name .canceled-badge {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--red);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #000;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 2px 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-event-time {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-faded);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'SF Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-event-countdown {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-event-desc {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.4;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-event.imminent {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-color: var(--amber);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(251, 191, 36, 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.xau-event.imminent .xau-event-countdown { color: var(--amber); }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== OVERLAPS ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.overlaps-section {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: repeat(2, 1fr);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.overlap-card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--bg-card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.overlap-card.king {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg, rgba(96, 165, 250, 0.06), rgba(167, 139, 250, 0.06));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-color: rgba(167, 139, 250, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.overlap-card.active {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-color: var(--green-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: 0 0 0 1px var(--green-dim);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.overlap-header {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.overlap-name { font-size: 13px; font-weight: 600; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.overlap-desc {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.4;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.overlap-king-badge {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 9px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 3px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--gold);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #000;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.overlap-info {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.overlap-window {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'SF Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.overlap-countdown {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== UPCOMING HOLIDAYS ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.upcoming-holidays {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--bg-card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.upcoming-title {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.upcoming-list {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.upcoming-item {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 8px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(0,0,0,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.upcoming-date {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'SF Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--amber);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-width: 75px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.upcoming-name { color: var(--text); flex: 1; font-size: 11px; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.upcoming-tag {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 9px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 2px 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tag-us { background: rgba(167, 139, 250, 0.15); color: var(--purple); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tag-uk { background: rgba(96, 165, 250, 0.15); color: var(--blue); }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== GLOSSARY ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.glossary {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--bg-card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.glossary-title {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--blue);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.glossary-sub {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-dim);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.glossary-grid {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.glossary-item {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(0,0,0,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-left: 3px solid var(--blue);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 10px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.glossary-term {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--blue);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.glossary-def {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.glossary-def code {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(255,255,255,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 1px 5px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--amber);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== FOOTER ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>footer {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-top: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-top: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-faded);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ===== RESPONSIVE ===== */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width: 1100px) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sessions-grid, .xau-grid { grid-template-columns: repeat(2, 1fr); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width: 640px) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body { padding: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.clock-main { font-size: 36px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sessions-grid, .xau-grid, .overlaps-section { grid-template-columns: 1fr; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header { grid-template-columns: 1fr; gap: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.market-status { text-align: left; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.pulse-dot {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--green);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-right: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>animation: pulse 2s infinite;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>@keyframes pulse {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- HOLIDAY BANNER --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="holidayBanner" style="display:none;"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="clock-main mono" id="clockMain"&gt;--:--:--&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="clock-sub"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="tz-pill"&gt;&lt;span class="tz-label"&gt;Brasília&lt;/span&gt;&lt;span class="tz-val mono" id="brtTime"&gt;--:--&lt;/span&gt;&lt;span class="tz-label" id="brtOffset"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="tz-pill"&gt;&lt;span class="tz-label"&gt;Nova York&lt;/span&gt;&lt;span class="tz-val mono" id="nyTime"&gt;--:--&lt;/span&gt;&lt;span class="tz-label" id="nyOffset"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="tz-pill"&gt;&lt;span class="tz-label"&gt;Londres&lt;/span&gt;&lt;span class="tz-val mono" id="ldnTime"&gt;--:--&lt;/span&gt;&lt;span class="tz-label" id="ldnOffset"&gt;&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="tz-pill"&gt;&lt;span class="tz-label"&gt;UTC&lt;/span&gt;&lt;span class="tz-val mono" id="utcTime"&gt;--:--&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="clock-sub" style="margin-top:4px;"&gt;&lt;span id="dateStr" style="color:var(--text-faded);"&gt;—&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="market-status"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="label"&gt;Mercado de Ouro&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="value" id="marketStatus"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="clock-sub mono" id="marketSubInfo" style="margin-top:4px;justify-content:flex-end;"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- TIMELINE --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="timeline-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="timeline-title"&gt;Mapa visual das 24 horas do dia&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="timeline-subtitle"&gt;Cada barra é uma cidade onde acontece negociação de ouro. A linha amarela marca onde estamos AGORA. As listras vermelhas indicam feriado.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="timeline" id="timeline"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="timeline-row"&gt;&lt;div class="timeline-label"&gt;Sydney&lt;/div&gt;&lt;div class="timeline-track" id="track-sydney"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="timeline-row"&gt;&lt;div class="timeline-label"&gt;Tóquio&lt;/div&gt;&lt;div class="timeline-track" id="track-tokyo"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="timeline-row"&gt;&lt;div class="timeline-label"&gt;Londres&lt;/div&gt;&lt;div class="timeline-track" id="track-london"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="timeline-row"&gt;&lt;div class="timeline-label"&gt;Nova York&lt;/div&gt;&lt;div class="timeline-track" id="track-newyork"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="timeline-hours mono"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;00h&lt;/span&gt;&lt;span&gt;03h&lt;/span&gt;&lt;span&gt;06h&lt;/span&gt;&lt;span&gt;09h&lt;/span&gt;&lt;span&gt;12h&lt;/span&gt;&lt;span&gt;15h&lt;/span&gt;&lt;span&gt;18h&lt;/span&gt;&lt;span&gt;21h&lt;/span&gt;&lt;span&gt;24h&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- SESSIONS GRID --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="sessions-grid" id="sessionsGrid"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- XAU EVENTS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="xau-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="xau-section-title"&gt;⚡ Horários que mais mexem o preço do ouro&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="xau-section-sub"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>São 4 momentos do dia em que o volume de negociação de ouro explode. Não confundir com sessões — uma sessão dura 9 horas, esses eventos duram só alguns minutos mas concentram movimentos fortes. Esperar esses horários para entrar em operação costuma melhorar a qualidade dos trades.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="xau-grid" id="xauGrid"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- OVERLAPS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="overlaps-section" id="overlapsSection"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- UPCOMING HOLIDAYS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="upcoming-holidays"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="upcoming-title"&gt;📅 Próximos feriados que afetam o ouro (60 dias)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="upcoming-list" id="upcomingList"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- GLOSSARY --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="glossary"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="glossary-title"&gt;📖 Glossário · Entenda os termos&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="glossary-sub"&gt;Tudo que aparece neste painel explicado em português simples.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="glossary-grid"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="glossary-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-term"&gt;Sessão de negociação&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-def"&gt;Janela do dia em que o mercado de uma cidade está aberto. Existem 4 grandes praças no mundo: Sydney, Tóquio, Londres e Nova York. Como o planeta gira, quando uma fecha a próxima abre — por isso o ouro negocia 24 horas (de domingo à sexta).&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="glossary-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-term"&gt;Sobreposição (overlap)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-def"&gt;Período em que &lt;strong&gt;duas sessões estão abertas ao mesmo tempo&lt;/strong&gt;. É quando o volume e a volatilidade aumentam. A sobreposição Londres + Nova York (manhã NY) é o momento mais ativo do dia inteiro para o ouro.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="glossary-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-term"&gt;Bolsa de Chicago (CME)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-def"&gt;Maior bolsa de mercadorias dos EUA. É onde se negociam os &lt;strong&gt;contratos futuros de ouro&lt;/strong&gt; (símbolo GC). O preço que se vê no MT5 como XAUUSD acompanha de perto o preço futuro da Bolsa de Chicago.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="glossary-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-term"&gt;COMEX&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-def"&gt;É a divisão de &lt;strong&gt;metais&lt;/strong&gt; dentro da Bolsa de Chicago. Especificamente onde os contratos futuros de ouro e prata são negociados. Quando se diz "abertura do pregão da COMEX" é o horário oficial principal de negociação do ouro em Nova York: &lt;code&gt;08:20 às 13:30&lt;/code&gt; (horário de NY).&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="glossary-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-term"&gt;Pregão&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-def"&gt;No passado, era o salão físico onde corretores gritavam ordens de compra/venda (o "pit" em inglês). Hoje é tudo eletrônico, mas o termo "horário de pregão" permaneceu para indicar o &lt;strong&gt;horário oficial principal&lt;/strong&gt; de negociação. Fora dele há negociação eletrônica, mas com menos volume.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="glossary-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-term"&gt;Pausa (halt)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-def"&gt;Quando a bolsa &lt;strong&gt;para de negociar temporariamente&lt;/strong&gt;. Em feriados americanos, a Bolsa de Chicago costuma pausar às 13h00 (horário de Brasília) e reabrir às 19h00 já valendo para o pregão do dia seguinte. Durante a pausa não dá pra operar futuros.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="glossary-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-term"&gt;Leilão de Londres (London Fix)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-def"&gt;Duas vezes por dia, grandes bancos em Londres fazem um leilão para definir o &lt;strong&gt;preço de referência mundial do ouro físico&lt;/strong&gt;: &lt;code&gt;06h30&lt;/code&gt; (manhã) e &lt;code&gt;11h00&lt;/code&gt; (tarde), horário de Brasília. Nesses minutos o volume dispara porque é quando refinarias, mineradoras e bancos centrais executam grandes ordens.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="glossary-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-term"&gt;LBMA&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-def"&gt;Associação que organiza o leilão de Londres acima. Quando há feriado bancário no Reino Unido, a LBMA não funciona e &lt;strong&gt;o leilão é cancelado naquele dia&lt;/strong&gt;. Reflexo prático: a manhã fica menos volátil que o normal.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="glossary-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-term"&gt;Horários americanos&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-def"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;strong&gt;Nova York (ET)&lt;/strong&gt;: fuso da costa leste dos EUA. Hoje está em UTC-4 (verão).&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;strong&gt;Chicago (CT)&lt;/strong&gt;: fuso do centro dos EUA, 1 hora atrás de NY. Hoje UTC-5 (verão).&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Quando se diz "12:00 CT" significa meio-dia em Chicago = &lt;code&gt;14:00 em Brasília&lt;/code&gt; agora.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="glossary-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-term"&gt;Horário de verão (DST)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-def"&gt;Países do norte adiantam 1 hora os relógios na primavera/verão para aproveitar a luz do dia. EUA (março a novembro) e Reino Unido (março a outubro) usam. Brasil &lt;strong&gt;não usa mais desde 2019&lt;/strong&gt;. Por isso os horários de NY/Londres para Brasília mudam de uma hora 2 vezes por ano.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="glossary-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-term"&gt;NYSE&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-def"&gt;Bolsa de Valores de Nova York. É onde se negociam &lt;strong&gt;ações&lt;/strong&gt; (Apple, Microsoft etc), não ouro. Citada aqui porque quando ela fecha em feriado nacional, é sinal de baixíssimo volume na sessão americana.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="glossary-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-term"&gt;Spot vs Futuros&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glossary-def"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;strong&gt;Spot&lt;/strong&gt;: ouro "à vista", entregue imediatamente (é o que você opera como XAUUSD na maioria das corretoras retail).&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;strong&gt;Futuros&lt;/strong&gt;: contrato para entrega futura (o GC da COMEX).&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Os dois preços andam quase colados, mas o spot opera 24h e os futuros têm pausas.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span id="footerStatus"&gt;Atualizado em tempo real · Horário de verão detectado automaticamente · Feriados 2026–2027&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">// ============================================================</p>
+<p class="p1">// CONFIGURAÇÃO DE SESSÕES</p>
+<p class="p1">// ============================================================</p>
+<p class="p2"><br></p>
+<p class="p1">const SESSIONS = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ id: 'sydney',<span class="Apple-converted-space">  </span>name: 'Sydney',<span class="Apple-converted-space">    </span>flag: '🇦🇺', tz: 'Australia/Sydney', <span class="Apple-converted-space">  </span>openH: 7, openM: 0, closeH: 16, closeM: 0, mkt: 'au' },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ id: 'tokyo', <span class="Apple-converted-space">  </span>name: 'Tóquio',<span class="Apple-converted-space">    </span>flag: '🇯🇵', tz: 'Asia/Tokyo', <span class="Apple-converted-space">        </span>openH: 9, openM: 0, closeH: 18, closeM: 0, mkt: 'jp' },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ id: 'london',<span class="Apple-converted-space">  </span>name: 'Londres', <span class="Apple-converted-space">  </span>flag: '🇬🇧', tz: 'Europe/London',<span class="Apple-converted-space">      </span>openH: 8, openM: 0, closeH: 17, closeM: 0, mkt: 'uk' },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ id: 'newyork', name: 'Nova York', flag: '🇺🇸', tz: 'America/New_York', <span class="Apple-converted-space">  </span>openH: 8, openM: 0, closeH: 17, closeM: 0, mkt: 'us' }</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">const XAU_EVENTS = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>name: 'LEILÃO DE LONDRES (MANHÃ)',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>tz: 'Europe/London', h: 10, m: 30, mkt: 'uk',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>desc: 'Grandes bancos definem o preço de referência mundial do ouro. Volume institucional dispara nesses minutos.'<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>name: 'ABERTURA DO PREGÃO DE NY',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>tz: 'America/New_York', h: 8, m: 20, mkt: 'us',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>desc: 'Início do horário oficial de negociação do ouro futuro em Nova York. Costuma trazer o movimento mais agressivo do dia.'<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>name: 'LEILÃO DE LONDRES (TARDE)',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>tz: 'Europe/London', h: 15, m: 0, mkt: 'uk',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>desc: 'Segundo leilão diário. Fecha o preço de referência mundial. Volume forte por execução de grandes ordens.'<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>name: 'FECHAMENTO DO PREGÃO DE NY',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>tz: 'America/New_York', h: 13, m: 30, mkt: 'us',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>desc: 'Encerramento do horário oficial em Nova York. Movimento por ajuste de posições antes do fim do dia.'<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">const OVERLAPS = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>name: 'Tóquio + Londres',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>desc: 'Período em que asiáticos e europeus estão negociando ao mesmo tempo. Volume médio.',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>startTz: 'Europe/London', startH: 8, startM: 0,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>endTz: 'Asia/Tokyo', endH: 18, endM: 0,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>king: false<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>name: 'Londres + Nova York',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>desc: 'A janela mais ativa do dia inteiro. Aproximadamente 50% de todo o volume de ouro do dia acontece aqui.',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>startTz: 'America/New_York', startH: 8, startM: 0,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>endTz: 'Europe/London', endH: 17, endM: 0,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>king: true<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">// ============================================================</p>
+<p class="p1">// CALENDÁRIO DE FERIADOS 2026-2027</p>
+<p class="p1">// ============================================================</p>
+<p class="p2"><br></p>
+<p class="p1">const HOLIDAYS = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-01-01': { name: 'Ano Novo',<span class="Apple-converted-space">                                              </span>type: 'closed',<span class="Apple-converted-space">                </span>mkts: ['us','uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-01-02': { name: 'Feriado bancário (Escócia)',<span class="Apple-converted-space">                            </span>type: 'fix_canceled',<span class="Apple-converted-space">          </span>mkts: ['uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-01-19': { name: 'Martin Luther King Day (EUA)',<span class="Apple-converted-space">                          </span>type: 'halt',<span class="Apple-converted-space">                  </span>mkts: ['us'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-02-16': { name: 'Dia dos Presidentes (EUA)', <span class="Apple-converted-space">                            </span>type: 'halt',<span class="Apple-converted-space">                  </span>mkts: ['us'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-04-03': { name: 'Sexta-feira Santa', <span class="Apple-converted-space">                                    </span>type: 'closed',<span class="Apple-converted-space">                </span>mkts: ['us','uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-04-06': { name: 'Segunda-feira de Páscoa (UK)',<span class="Apple-converted-space">                          </span>type: 'fix_canceled',<span class="Apple-converted-space">          </span>mkts: ['uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-05-04': { name: 'Feriado bancário de Maio (UK)', <span class="Apple-converted-space">                        </span>type: 'fix_canceled',<span class="Apple-converted-space">          </span>mkts: ['uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-05-25': { name: 'Memorial Day 🇺🇸 + Feriado de Primavera 🇬🇧', <span class="Apple-converted-space">          </span>type: 'halt_and_fix_canceled', mkts: ['us','uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-07-03': { name: 'Dia da Independência dos EUA (observado)',<span class="Apple-converted-space">              </span>type: 'early', <span class="Apple-converted-space">                </span>mkts: ['us'], earlyClose: '14:00 horário de Brasília' },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-08-31': { name: 'Feriado bancário de Verão (UK)',<span class="Apple-converted-space">                        </span>type: 'fix_canceled',<span class="Apple-converted-space">          </span>mkts: ['uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-09-07': { name: 'Dia do Trabalho (EUA)', <span class="Apple-converted-space">                                </span>type: 'halt',<span class="Apple-converted-space">                  </span>mkts: ['us'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-11-26': { name: 'Ação de Graças (EUA)',<span class="Apple-converted-space">                                  </span>type: 'early', <span class="Apple-converted-space">                </span>mkts: ['us'], earlyClose: '14:00 horário de Brasília' },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-11-27': { name: 'Black Friday (EUA)',<span class="Apple-converted-space">                                    </span>type: 'early', <span class="Apple-converted-space">                </span>mkts: ['us'], earlyClose: '14:15 horário de Brasília' },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-12-24': { name: 'Véspera de Natal',<span class="Apple-converted-space">                                      </span>type: 'early', <span class="Apple-converted-space">                </span>mkts: ['us','uk'], earlyClose: '14:15 horário de Brasília' },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-12-25': { name: 'Natal', <span class="Apple-converted-space">                                                </span>type: 'closed',<span class="Apple-converted-space">                </span>mkts: ['us','uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2026-12-28': { name: 'Boxing Day (observado, UK)',<span class="Apple-converted-space">                            </span>type: 'closed',<span class="Apple-converted-space">                </span>mkts: ['uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2027-01-01': { name: 'Ano Novo',<span class="Apple-converted-space">                                              </span>type: 'closed',<span class="Apple-converted-space">                </span>mkts: ['us','uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2027-01-18': { name: 'Martin Luther King Day (EUA)',<span class="Apple-converted-space">                          </span>type: 'halt',<span class="Apple-converted-space">                  </span>mkts: ['us'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2027-02-15': { name: 'Dia dos Presidentes (EUA)', <span class="Apple-converted-space">                            </span>type: 'halt',<span class="Apple-converted-space">                  </span>mkts: ['us'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2027-03-26': { name: 'Sexta-feira Santa', <span class="Apple-converted-space">                                    </span>type: 'closed',<span class="Apple-converted-space">                </span>mkts: ['us','uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2027-03-29': { name: 'Segunda-feira de Páscoa (UK)',<span class="Apple-converted-space">                          </span>type: 'fix_canceled',<span class="Apple-converted-space">          </span>mkts: ['uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2027-05-03': { name: 'Feriado bancário de Maio (UK)', <span class="Apple-converted-space">                        </span>type: 'fix_canceled',<span class="Apple-converted-space">          </span>mkts: ['uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2027-05-31': { name: 'Memorial Day 🇺🇸 + Feriado de Primavera 🇬🇧', <span class="Apple-converted-space">          </span>type: 'halt_and_fix_canceled', mkts: ['us','uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2027-07-05': { name: 'Dia da Independência dos EUA (observado)',<span class="Apple-converted-space">              </span>type: 'early', <span class="Apple-converted-space">                </span>mkts: ['us'], earlyClose: '14:00 horário de Brasília' },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2027-08-30': { name: 'Feriado bancário de Verão (UK)',<span class="Apple-converted-space">                        </span>type: 'fix_canceled',<span class="Apple-converted-space">          </span>mkts: ['uk'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2027-09-06': { name: 'Dia do Trabalho (EUA)', <span class="Apple-converted-space">                                </span>type: 'halt',<span class="Apple-converted-space">                  </span>mkts: ['us'] },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2027-11-25': { name: 'Ação de Graças (EUA)',<span class="Apple-converted-space">                                  </span>type: 'early', <span class="Apple-converted-space">                </span>mkts: ['us'], earlyClose: '14:00 horário de Brasília' },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2027-12-24': { name: 'Véspera de Natal',<span class="Apple-converted-space">                                      </span>type: 'early', <span class="Apple-converted-space">                </span>mkts: ['us','uk'], earlyClose: '14:15 horário de Brasília' },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'2027-12-27': { name: 'Natal (observado)', <span class="Apple-converted-space">                                    </span>type: 'closed',<span class="Apple-converted-space">                </span>mkts: ['us','uk'] }</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// ============================================================</p>
+<p class="p1">// UTILITÁRIOS</p>
+<p class="p1">// ============================================================</p>
+<p class="p2"><br></p>
+<p class="p1">function getTimezoneOffset(timezone, date = new Date()) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const localStr = date.toLocaleString('en-US', {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>timeZone: timezone, hour12: false,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>year: 'numeric', month: '2-digit', day: '2-digit',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>hour: '2-digit', minute: '2-digit', second: '2-digit'</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const utcStr = date.toLocaleString('en-US', {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>timeZone: 'UTC', hour12: false,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>year: 'numeric', month: '2-digit', day: '2-digit',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>hour: '2-digit', minute: '2-digit', second: '2-digit'</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const parse = (s) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const [datePart, timePart] = s.split(', ');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const [m, d, y] = datePart.split('/').map(Number);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let [h, mi, se] = timePart.split(':').map(Number);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (h === 24) h = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return Date.UTC(y, m - 1, d, h, mi, se);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (parse(localStr) - parse(utcStr)) / 60000;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function formatOffset(minutes) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sign = minutes &gt;= 0 ? '+' : '-';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const abs = Math.abs(minutes);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const h = Math.floor(abs / 60);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const m = abs % 60;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return `UTC${sign}${h}${m ? ':' + String(m).padStart(2,'0') : ''}`;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function nextOccurrence(timezone, hour, minute, fromDate = new Date()) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let dayOffset = 0; dayOffset &lt; 7; dayOffset++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const candidate = new Date(fromDate.getTime() + dayOffset * 86400000);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const offset = getTimezoneOffset(timezone, candidate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const parts = new Intl.DateTimeFormat('en-CA', {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}).formatToParts(candidate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const y = parseInt(parts.find(p =&gt; p.type === 'year').value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mo = parseInt(parts.find(p =&gt; p.type === 'month').value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const d = parseInt(parts.find(p =&gt; p.type === 'day').value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const utcMs = Date.UTC(y, mo - 1, d, hour, minute, 0) - offset * 60000;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (utcMs &gt; fromDate.getTime()) return new Date(utcMs);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return null;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function lastOccurrenceOrNext(timezone, hour, minute, fromDate, returnLast = true) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const range = returnLast ? [-7, 0] : [0, 7];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let result = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let dayOffset = range[0]; dayOffset &lt;= range[1]; dayOffset++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const candidate = new Date(fromDate.getTime() + dayOffset * 86400000);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const offset = getTimezoneOffset(timezone, candidate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const parts = new Intl.DateTimeFormat('en-CA', {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}).formatToParts(candidate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const y = parseInt(parts.find(p =&gt; p.type === 'year').value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mo = parseInt(parts.find(p =&gt; p.type === 'month').value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const d = parseInt(parts.find(p =&gt; p.type === 'day').value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const utcMs = Date.UTC(y, mo - 1, d, hour, minute, 0) - offset * 60000;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (returnLast) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (utcMs &lt;= fromDate.getTime() &amp;&amp; (result === null || utcMs &gt; result)) result = utcMs;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (utcMs &gt; fromDate.getTime() &amp;&amp; (result === null || utcMs &lt; result)) { result = utcMs; break; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return result;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function isSessionActive(session, now = new Date()) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const openTime = lastOccurrenceOrNext(session.tz, session.openH, session.openM, now, true);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const closeTime = lastOccurrenceOrNext(session.tz, session.closeH, session.closeM, now, true);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return openTime &gt; closeTime;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function nextOpenClose(session, now = new Date()) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nextOpen: nextOccurrence(session.tz, session.openH, session.openM, now),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nextClose: nextOccurrence(session.tz, session.closeH, session.closeM, now)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function formatCountdown(ms) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (ms &lt; 0) ms = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const totalSec = Math.floor(ms / 1000);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const h = Math.floor(totalSec / 3600);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const m = Math.floor((totalSec % 3600) / 60);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const s = totalSec % 60;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function formatLocalTime(timezone, date = new Date()) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return new Intl.DateTimeFormat('pt-BR', {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timeZone: timezone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).format(date);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function formatLocalDay(timezone, date = new Date()) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return new Intl.DateTimeFormat('pt-BR', {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timeZone: timezone, weekday: 'short'</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).format(date).toUpperCase().replace('.','');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function getDateKeyInTz(timezone, date = new Date()) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const parts = new Intl.DateTimeFormat('en-CA', {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit'</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).formatToParts(date);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const y = parts.find(p =&gt; p.type === 'year').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const mo = parts.find(p =&gt; p.type === 'month').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const d = parts.find(p =&gt; p.type === 'day').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return `${y}-${mo}-${d}`;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function getHolidayForMarket(market, date = new Date()) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const tz = market === 'us' ? 'America/New_York' : market === 'uk' ? 'Europe/London' : 'UTC';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const key = getDateKeyInTz(tz, date);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const h = HOLIDAYS[key];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (h &amp;&amp; h.mkts.includes(market)) return { ...h, dateKey: key };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return null;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function isFixCanceled(date = new Date()) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const h = getHolidayForMarket('uk', date);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!h) return false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return h.type === 'closed' || h.type === 'fix_canceled' || h.type === 'halt_and_fix_canceled';</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function isComexHalted(date = new Date()) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const h = getHolidayForMarket('us', date);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!h) return null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (h.type === 'closed') return { type: 'closed', name: h.name };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (h.type === 'halt' || h.type === 'halt_and_fix_canceled') return { type: 'halt', name: h.name };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (h.type === 'early') return { type: 'early', name: h.name, earlyClose: h.earlyClose };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return null;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function getMarketStatus(now = new Date()) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const nyParts = new Intl.DateTimeFormat('en-US', {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).formatToParts(now);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const weekday = nyParts.find(p =&gt; p.type === 'weekday').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const hourNY = parseInt(nyParts.find(p =&gt; p.type === 'hour').value);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const minNY = parseInt(nyParts.find(p =&gt; p.type === 'minute').value);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const timeDecimal = hourNY + minNY / 60;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dayNum = dayMap[weekday];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let open = true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (dayNum === 6) open = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if (dayNum === 5 &amp;&amp; timeDecimal &gt;= 17) open = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if (dayNum === 0 &amp;&amp; timeDecimal &lt; 17) open = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return { open };</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ============================================================</p>
+<p class="p1">// RENDERIZAÇÃO</p>
+<p class="p1">// ============================================================</p>
+<p class="p2"><br></p>
+<p class="p1">function renderHolidayBanner() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const banner = document.getElementById('holidayBanner');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const usH = getHolidayForMarket('us', now);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ukH = getHolidayForMarket('uk', now);</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!usH &amp;&amp; !ukH) { banner.style.display = 'none'; return; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>banner.style.display = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>banner.className = 'holiday-banner';</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const items = [];</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (usH) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let detail = `&lt;strong&gt;🇺🇸 ${usH.name}&lt;/strong&gt;: `;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (usH.type === 'closed') detail += 'Bolsa de Nova York e Bolsa de Chicago totalmente fechadas.';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if (usH.type === 'halt' || usH.type === 'halt_and_fix_canceled') detail += 'Bolsa de Chicago &lt;strong&gt;pausa as negociações de ouro futuro às 14h00 (horário de Brasília)&lt;/strong&gt; e só reabre às 19h00, já valendo para o pregão de amanhã. Bolsa de Valores de Nova York fica totalmente fechada.';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if (usH.type === 'early') detail += `Fechamento antecipado: ${usH.earlyClose}.`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>items.push(detail);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (ukH &amp;&amp; (ukH.type === 'closed' || ukH.type === 'fix_canceled' || ukH.type === 'halt_and_fix_canceled')) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!usH || usH.dateKey !== ukH.dateKey || usH.name !== ukH.name) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>items.push(`&lt;strong&gt;🇬🇧 ${ukH.name}&lt;/strong&gt;: Bancos britânicos fechados, &lt;strong&gt;os dois leilões de Londres não acontecem hoje&lt;/strong&gt; (nem o das 06h30 nem o das 11h00, horário de Brasília).`);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>items.push(`&lt;strong&gt;Bancos britânicos também fechados&lt;/strong&gt;: os leilões de Londres das 06h30 e 11h00 (horário de Brasília) &lt;strong&gt;não acontecem hoje&lt;/strong&gt;.`);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>banner.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="holiday-icon"&gt;⚠️&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="holiday-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="holiday-title"&gt;Feriado hoje · Impacto no XAUUSD&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="holiday-detail"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul&gt;${items.map(i =&gt; '&lt;li&gt;' + i + '&lt;/li&gt;').join('')}&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="color:var(--text-dim);font-size:11px;margin-top:10px;line-height:1.5;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;strong style="color:var(--text);"&gt;O que isso significa na prática:&lt;/strong&gt; seu MT5 continua mostrando preço e dá pra operar XAUUSD normalmente (porque o ouro à vista não para), mas o volume cai drasticamente, os spreads (diferença entre compra e venda) costumam abrir muito e a volatilidade fica imprevisível. Recomendação: evitar abrir operações novas durante a janela de pausa.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderHeader() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = new Date();</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const brt = new Intl.DateTimeFormat('pt-BR', {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).format(now);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ny = new Intl.DateTimeFormat('pt-BR', {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).format(now);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ldn = new Intl.DateTimeFormat('pt-BR', {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', hour12: false</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).format(now);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const utc = new Intl.DateTimeFormat('pt-BR', {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hour12: false</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).format(now);</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('clockMain').textContent = brt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('brtTime').textContent = brt.substring(0,5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('nyTime').textContent = ny;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('ldnTime').textContent = ldn;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('utcTime').textContent = utc;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('brtOffset').textContent = '(' + formatOffset(getTimezoneOffset('America/Sao_Paulo', now)) + ')';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('nyOffset').textContent<span class="Apple-converted-space">  </span>= '(' + formatOffset(getTimezoneOffset('America/New_York', now)) + ')';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('ldnOffset').textContent = '(' + formatOffset(getTimezoneOffset('Europe/London', now)) + ')';</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dateStr = new Intl.DateTimeFormat('pt-BR', {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timeZone: 'America/Sao_Paulo', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).format(now);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('dateStr').textContent = dateStr;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const market = getMarketStatus(now);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const statusEl = document.getElementById('marketStatus');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const subEl = document.getElementById('marketSubInfo');</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!market.open) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>statusEl.textContent = 'FECHADO';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>statusEl.className = 'value closed';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>subEl.textContent = 'Fim de semana';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const usH = isComexHalted(now);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (usH &amp;&amp; usH.type === 'closed') {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusEl.textContent = 'FUTUROS FECHADOS';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusEl.className = 'value closed';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>subEl.textContent = usH.name;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else if (usH &amp;&amp; usH.type === 'halt') {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusEl.textContent = 'OPERAÇÃO REDUZIDA';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusEl.className = 'value pending';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>subEl.textContent = 'Bolsa de Chicago pausa às 14h00';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusEl.textContent = 'NORMAL';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusEl.className = 'value open';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const activeSessions = SESSIONS.filter(s =&gt; isSessionActive(s, now));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (activeSessions.length &gt;= 2) subEl.textContent = activeSessions.map(s =&gt; s.name).join(' + ') + ' negociando';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else if (activeSessions.length === 1) subEl.textContent = activeSessions[0].name + ' negociando';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else subEl.textContent = 'transição entre sessões';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderSessions() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const grid = document.getElementById('sessionsGrid');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = new Date();</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>SESSIONS.forEach(session =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const active = isSessionActive(session, now);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const { nextOpen, nextClose } = nextOpenClose(session, now);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const localTime = formatLocalTime(session.tz, now);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const localDay = formatLocalDay(session.tz, now);</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const target = active ? nextClose : nextOpen;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const countdown = formatCountdown(target.getTime() - now.getTime());</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const countdownLabel = active ? 'Fecha em' : 'Abre em';</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const holiday = getHolidayForMarket(session.mkt, now);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let statusPill;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let holidayNote = '';</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (holiday) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (holiday.type === 'closed') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusPill = '&lt;div class="session-status-pill pill-holiday"&gt;FERIADO · FECHADO&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>holidayNote = `&lt;div class="session-holiday-note"&gt;${holiday.name}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (holiday.type === 'halt' || holiday.type === 'halt_and_fix_canceled') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusPill = active<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>? '&lt;div class="session-status-pill pill-halt"&gt;&lt;span class="pulse-dot" style="background:var(--amber)"&gt;&lt;/span&gt;PAUSA 14h&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>: '&lt;div class="session-status-pill pill-halt"&gt;PAUSA 14h&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>holidayNote = `&lt;div class="session-holiday-note"&gt;${holiday.name} · Bolsa de Chicago pausa às 14h (Brasília)&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (holiday.type === 'early') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusPill = '&lt;div class="session-status-pill pill-halt"&gt;FECHAMENTO ANTECIPADO&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>holidayNote = `&lt;div class="session-holiday-note"&gt;${holiday.name} · Fecha mais cedo: ${holiday.earlyClose}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (holiday.type === 'fix_canceled') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusPill = active<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>? '&lt;div class="session-status-pill pill-open"&gt;&lt;span class="pulse-dot"&gt;&lt;/span&gt;NEGOCIANDO&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>: '&lt;div class="session-status-pill pill-closed"&gt;FECHADO&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>holidayNote = `&lt;div class="session-holiday-note"&gt;${holiday.name} · Leilão de Londres cancelado hoje&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!statusPill) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>statusPill = active<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>? '&lt;div class="session-status-pill pill-open"&gt;&lt;span class="pulse-dot"&gt;&lt;/span&gt;NEGOCIANDO&lt;/div&gt;'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: '&lt;div class="session-status-pill pill-closed"&gt;FECHADO&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const card = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.className = 'session-card' + (active ? ' active' : '') + (holiday ? ' holiday' : '');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="session-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="session-name"&gt;&lt;span class="flag"&gt;${session.flag}&lt;/span&gt;${session.name}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>${statusPill}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="session-local-time"&gt;${localDay} · Lá: &lt;span class="time-val mono"&gt;${localTime}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="session-countdown-label"&gt;${countdownLabel}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="session-countdown mono"&gt;${countdown}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="session-window"&gt;Horário local: ${String(session.openH).padStart(2,'0')}h às ${String(session.closeH).padStart(2,'0')}h&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>${holidayNote}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid.appendChild(card);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderXauEvents() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const grid = document.getElementById('xauGrid');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const fixCanceled = isFixCanceled(now);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const comexHalt = isComexHalted(now);</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>XAU_EVENTS.forEach(ev =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const next = nextOccurrence(ev.tz, ev.h, ev.m, now);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ms = next.getTime() - now.getTime();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const isToday = getDateKeyInTz(ev.tz, next) === getDateKeyInTz(ev.tz, now);</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let canceledToday = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let cancelReason = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (isToday) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (ev.mkt === 'uk' &amp;&amp; fixCanceled) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>canceledToday = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cancelReason = 'Bancos britânicos fechados';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (ev.mkt === 'us' &amp;&amp; comexHalt) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (comexHalt.type === 'closed') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>canceledToday = true;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>cancelReason = 'Bolsa fechada hoje';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if (comexHalt.type === 'halt') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const haltUTC = next.getUTCHours();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (haltUTC &gt;= 17) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>canceledToday = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cancelReason = 'Após a pausa das 14h';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const countdown = formatCountdown(ms);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const imminent = ms &lt; 30 * 60 * 1000 &amp;&amp; !canceledToday;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const localTimeStr = `${String(ev.h).padStart(2,'0')}:${String(ev.m).padStart(2,'0')}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const cityName = ev.tz === 'Europe/London' ? 'Londres' : 'Nova York';</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const brasiliaTime = new Intl.DateTimeFormat('pt-BR', {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}).format(next);</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const card = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.className = 'xau-event' + (imminent ? ' imminent' : '') + (canceledToday ? ' canceled' : '');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="xau-event-name"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="label-text"&gt;${ev.name}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>${canceledToday ? '&lt;span class="canceled-badge"&gt;CANCELADO&lt;/span&gt;' : ''}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="xau-event-time"&gt;${localTimeStr} em ${cityName} · ${brasiliaTime} em Brasília&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="xau-event-countdown mono"&gt;${countdown}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="xau-event-desc"&gt;${canceledToday ? '&lt;strong style="color:var(--red);"&gt;' + cancelReason + '&lt;/strong&gt; — próxima ocorrência amanhã' : ev.desc}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid.appendChild(card);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderOverlaps() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const section = document.getElementById('overlapsSection');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>section.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = new Date();</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>OVERLAPS.forEach(ov =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const startNext = nextOccurrence(ov.startTz, ov.startH, ov.startM, now);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const endNext = nextOccurrence(ov.endTz, ov.endH, ov.endM, now);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const startLast = lastOccurrenceOrNext(ov.startTz, ov.startH, ov.startM, now, true);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const endLast = lastOccurrenceOrNext(ov.endTz, ov.endH, ov.endM, now, true);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const active = startLast &gt; endLast;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const target = active ? endNext : startNext;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const label = active ? 'Termina em' : 'Começa em';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const countdown = formatCountdown(target.getTime() - now.getTime());</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const startBR = new Intl.DateTimeFormat('pt-BR', {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}).format(startNext);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const endBR = new Intl.DateTimeFormat('pt-BR', {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}).format(endNext);</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const card = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.className = 'overlap-card' + (ov.king ? ' king' : '') + (active ? ' active' : '');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>card.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="overlap-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="overlap-name"&gt;${ov.name}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>${ov.king ? '&lt;div class="overlap-king-badge"&gt;★ JANELA MAIS ATIVA&lt;/div&gt;' : ''}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="overlap-desc"&gt;${ov.desc}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="overlap-info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="overlap-window mono"&gt;${startBR} → ${endBR} (Brasília)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:9px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;"&gt;${label}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="overlap-countdown mono ${active ? 'open' : ''}"&gt;${countdown}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>section.appendChild(card);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderTimeline() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const currentMinute = now.getUTCHours() * 60 + now.getUTCMinutes();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dayMinutes = 24 * 60;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>SESSIONS.forEach(session =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const track = document.getElementById('track-' + session.id);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>track.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const offset = getTimezoneOffset(session.tz, now);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let openMin = (session.openH * 60 + session.openM) - offset;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let closeMin = (session.closeH * 60 + session.closeM) - offset;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>while (openMin &lt; 0) openMin += 1440;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>while (openMin &gt;= 1440) openMin -= 1440;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>while (closeMin &lt; 0) closeMin += 1440;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>while (closeMin &gt;= 1440) closeMin -= 1440;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const addBar = (left, width) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const bar = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bar.className = 'timeline-bar bar-' + session.id;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bar.style.left = left + '%';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bar.style.width = width + '%';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>track.appendChild(bar);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (closeMin &gt; openMin) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>addBar(openMin / dayMinutes * 100, (closeMin - openMin) / dayMinutes * 100);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>addBar(openMin / dayMinutes * 100, (1440 - openMin) / dayMinutes * 100);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>addBar(0, closeMin / dayMinutes * 100);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const holiday = getHolidayForMarket(session.mkt, now);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (holiday &amp;&amp; (holiday.type === 'closed' || holiday.type === 'halt' || holiday.type === 'halt_and_fix_canceled' || holiday.type === 'early')) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const overlay = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overlay.className = 'timeline-bar holiday-overlay';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (closeMin &gt; openMin) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>overlay.style.left = (openMin / dayMinutes * 100) + '%';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>overlay.style.width = ((closeMin - openMin) / dayMinutes * 100) + '%';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>overlay.style.left = (openMin / dayMinutes * 100) + '%';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>overlay.style.width = ((1440 - openMin) / dayMinutes * 100) + '%';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>track.appendChild(overlay);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let nowLine = document.getElementById('nowLine');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!nowLine) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nowLine = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nowLine.id = 'nowLine';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nowLine.className = 'timeline-now';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('timeline').appendChild(nowLine);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pct = currentMinute / dayMinutes;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>nowLine.style.left = `calc(90px + (100% - 90px) * ${pct})`;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderUpcomingHolidays() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const list = document.getElementById('upcomingList');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>list.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const limit = new Date(now.getTime() + 60 * 86400000);</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const upcoming = Object.entries(HOLIDAYS)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.map(([key, h]) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const [y, m, d] = key.split('-').map(Number);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const date = new Date(Date.UTC(y, m - 1, d, 12, 0));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return { key, date, ...h };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>})</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.filter(h =&gt; h.date &gt; now &amp;&amp; h.date &lt; limit)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sort((a, b) =&gt; a.date - b.date)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.slice(0, 8);</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (upcoming.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>list.innerHTML = '&lt;div style="color:var(--text-faded);font-size:12px;"&gt;Nenhum feriado nos próximos 60 dias.&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>upcoming.forEach(h =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dateStr = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short' }).format(h.date);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const weekday = new Intl.DateTimeFormat('pt-BR', { weekday: 'short' }).format(h.date).replace('.','');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tags = h.mkts.map(m =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const label = m === 'us' ? 'EUA' : m === 'uk' ? 'UK' : m.toUpperCase();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return `&lt;span class="upcoming-tag tag-${m}"&gt;${label}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}).join(' ');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const item = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>item.className = 'upcoming-item';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>item.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="upcoming-date"&gt;${dateStr} ${weekday}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="upcoming-name"&gt;${h.name}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;${tags}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>list.appendChild(item);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function tick() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderHolidayBanner();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderHeader();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderSessions();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderXauEvents();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderOverlaps();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderTimeline();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">tick();</p>
+<p class="p1">renderUpcomingHolidays();</p>
+<p class="p1">setInterval(tick, 1000);</p>
+<p class="p1">setInterval(renderUpcomingHolidays, 60000);</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
